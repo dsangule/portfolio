@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "motion/react"
-import { 
-  FaReact, FaNodeJs, FaHtml5, FaCss3, FaJs, FaPython, FaGitAlt, FaGithub 
+import {
+  FaReact, FaNodeJs, FaHtml5, FaCss3, FaJs, FaPython, FaGitAlt, FaGithub
 } from "react-icons/fa";
-import { 
-  SiNextdotjs, SiAdonisjs, SiCplusplus, SiUnity, SiArduino, 
-  SiTailwindcss, SiFramer, SiGodotengine 
+import {
+  SiNextdotjs, SiAdonisjs, SiCplusplus, SiUnity, SiArduino,
+  SiTailwindcss, SiFramer, SiGodotengine
 } from "react-icons/si";
 
 const skills = [
@@ -28,7 +28,32 @@ const skills = [
   { id: 16, name: "JavaScript", icon: <FaJs className="text-yellow-400" size={50} /> }
 ];
 
+import { useState, useEffect } from "react";
+
 function Skills() {
+  const [isMobile, setIsMobile] = useState(false);
+  const [columnCount, setColumnCount] = useState(3);
+
+  useEffect(() => {
+    let timeoutId;
+    const checkViewport = () => {
+      const width = window.innerWidth;
+      setIsMobile(width < 768);
+      setColumnCount(width < 640 ? 4 : 5);
+    };
+
+    const debouncedCheckViewport = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(checkViewport, 100);
+    };
+
+    checkViewport();
+    window.addEventListener("resize", debouncedCheckViewport);
+    return () => {
+      window.removeEventListener("resize", debouncedCheckViewport);
+      clearTimeout(timeoutId);
+    };
+  }, []);
 
   var spacing = 150;
   const positions = [];
@@ -45,39 +70,75 @@ function Skills() {
     const x = Math.cos(angle) * layer * spacing;
     const y = Math.sin(angle) * layer * spacing;
     positions.push({ x, y });
-
   }
 
   return (
-    <div className="bg-[#6247AA] text-white flex content-between justify-center items-center h-screen px-[5vw] py-[3vw]" id="skills">
-      <p className="text-3xl sm:text-5xl font-akshar text-center mb-4">Skills</p><br />
-      {skills.map((skill, index) => (
-        <motion.div
-          key={skill.id}
-          className="absolute flex justify-center items-center"
-          initial={{ x: 0, y: 0, opacity: 0, scale: 0 }}
-          whileInView={{
-            x: positions[index].x,
-            y: positions[index].y,
-            opacity: 1,
-            scale: 1,
-            transition: {
-              type: "spring",
-              stiffness: 100,
-              damping: 10,
-              delay: index * 0.2,
-            },
-          }}
-        >
-          <motion.div
-            className="flex justify-center items-center bg-white p-4 rounded-full shadow-lg cursor-pointer"
-            whileHover={{ scale: 1.5, transition: { duration: 0.2 } }}
-            whileTap={{ scale: 1.2, transition: { duration: 0.1 } }}
-          >
-            {skill.icon}
-          </motion.div>
-        </motion.div>
-      ))}
+    <div className={`bg-[#6247AA] text-white flex flex-col justify-center items-center px-[5vw] py-[3vh] relative transition-all duration-300 ${isMobile ? "h-auto gap-8" : "h-screen overflow-hidden"}`} id="skills">
+      <p className={`text-3xl sm:text-5xl font-akshar text-center z-10 ${isMobile ? "" : "absolute top-[47vh]"}`}>Skills</p>
+
+      <div className={`${isMobile ? "w-full flex justify-center gap-4 px-4" : "relative w-full h-full flex justify-center items-center"}`}>
+        {isMobile ? (
+          (() => {
+            const columns = Array.from({ length: columnCount }, () => []);
+
+            skills.forEach((skill, i) => {
+              columns[i % columnCount].push(skill);
+            });
+
+            return columns.map((colSkills, colIndex) => (
+              <div key={colIndex} className={`flex flex-col gap-4 ${colIndex % 2 === 1 ? "mt-12" : ""}`}>
+                {colSkills.map((skill, index) => (
+                  <motion.div
+                    key={skill.id}
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    whileInView={{ opacity: 1, scale: 1, transition: { duration: 0.3, delay: (colIndex + index) * 0.05 } }}
+                  >
+                    <motion.div
+                      className="flex justify-center items-center bg-white rounded-full shadow-lg cursor-pointer p-3"
+                      whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
+                      whileTap={{ scale: 0.95, transition: { duration: 0.1 } }}
+                    >
+                      <div className="scale-75">
+                        {skill.icon}
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                ))}
+              </div>
+            ));
+          })()
+        ) : (
+          skills.map((skill, index) => (
+            <motion.div
+              key={skill.id}
+              className="absolute flex justify-center items-center"
+              initial={{ x: 0, y: 0, opacity: 0, scale: 0 }}
+              whileInView={{
+                x: positions[index].x,
+                y: positions[index].y,
+                opacity: 1,
+                scale: 1,
+                transition: {
+                  type: "spring",
+                  stiffness: 100,
+                  damping: 10,
+                  delay: index * 0.2,
+                },
+              }}
+            >
+              <motion.div
+                className="flex justify-center items-center bg-white rounded-full shadow-lg cursor-pointer p-4"
+                whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
+                whileTap={{ scale: 0.95, transition: { duration: 0.1 } }}
+              >
+                <div>
+                  {skill.icon}
+                </div>
+              </motion.div>
+            </motion.div>
+          ))
+        )}
+      </div>
     </div>
   )
 }
