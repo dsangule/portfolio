@@ -1,146 +1,263 @@
 "use client";
 
-import { motion } from "motion/react"
-import {
-  FaReact, FaNodeJs, FaHtml5, FaCss3, FaJs, FaPython, FaGitAlt, FaGithub
-} from "react-icons/fa";
-import {
-  SiNextdotjs, SiAdonisjs, SiCplusplus, SiUnity, SiArduino,
-  SiTailwindcss, SiFramer, SiGodotengine
-} from "react-icons/si";
+import { motion } from "motion/react";
 
-const skills = [
-  { id: 1, name: "React.js", icon: <FaReact className="text-blue-400" size={50} /> },
-  { id: 2, name: "Next.js", icon: <SiNextdotjs className="text-black" size={50} /> },
-  { id: 3, name: "Node.js", icon: <FaNodeJs className="text-green-500" size={50} /> },
-  { id: 4, name: "AdonisJs", icon: <SiAdonisjs className="text-purple-500" size={50} /> },
-  { id: 5, name: "C++", icon: <SiCplusplus className="text-blue-600" size={50} /> },
-  { id: 6, name: "Python", icon: <FaPython className="text-yellow-500" size={50} /> },
-  { id: 7, name: "Unity", icon: <SiUnity className="text-gray-700" size={50} /> },
-  { id: 8, name: "Godot", icon: <SiGodotengine className="text-blue-500" size={50} /> },
-  { id: 9, name: "Arduino", icon: <SiArduino className="text-green-600" size={50} /> },
-  { id: 10, name: "Git", icon: <FaGitAlt className="text-orange-600" size={50} /> },
-  { id: 11, name: "GitHub", icon: <FaGithub className="text-black" size={50} /> },
-  { id: 12, name: "HTML", icon: <FaHtml5 className="text-orange-500" size={50} /> },
-  { id: 13, name: "CSS", icon: <FaCss3 className="text-blue-500" size={50} /> },
-  { id: 14, name: "Tailwind CSS", icon: <SiTailwindcss className="text-cyan-500" size={50} /> },
-  { id: 15, name: "Framer Motion", icon: <SiFramer className="text-pink-500" size={50} /> },
-  { id: 16, name: "JavaScript", icon: <FaJs className="text-yellow-400" size={50} /> }
+const skillBranches = [
+  {
+    title: "Web + Product",
+    accent: "#7dd3fc",
+    line: [50, 50, 19, 18],
+    position: "left-0 top-6",
+    skills: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Responsive UI",
+    ],
+  },
+  {
+    title: "Backend + Data",
+    accent: "#a7f3d0",
+    line: [50, 50, 81, 18],
+    position: "right-0 top-6",
+    skills: [
+      "Python",
+      "Flask",
+      "Node.js",
+      "Firebase",
+      "MySQL",
+    ],
+  },
+  {
+    title: "Models + Signals",
+    accent: "#facc15",
+    line: [50, 50, 19, 45],
+    position: "left-0 top-[34%]",
+    skills: [
+      "XGBoost",
+      "LightGBM",
+      "HPSS",
+      "SMOTE",
+      "Signal Processing",
+      "MATLAB",
+    ],
+  },
+  {
+    title: "Vision + Input",
+    accent: "#38bdf8",
+    line: [50, 50, 81, 45],
+    position: "right-0 top-[34%]",
+    skills: [
+      "OpenCV",
+      "NumPy",
+      "PyQt6",
+      "Computer Vision",
+      "Input Systems",
+    ],
+  },
+  {
+    title: "Systems + Tools",
+    accent: "#fb7185",
+    line: [50, 50, 19, 70],
+    position: "bottom-52 left-0",
+    skills: [
+      "C",
+      "C++",
+      "OpenGL",
+      "Game Engine",
+      "Git",
+      "Debugging",
+    ],
+  },
+  {
+    title: "Games + Worlds",
+    accent: "#c084fc",
+    line: [50, 50, 81, 70],
+    position: "bottom-52 right-0",
+    skills: [
+      "Unity",
+      "C#",
+      "Photon PUN",
+      "Godot",
+      "Game Design",
+    ],
+  },
+  {
+    title: "Project Habits",
+    accent: "#34d399",
+    line: [50, 50, 50, 91],
+    position: "bottom-4 left-1/2 w-[28rem] -translate-x-1/2",
+    skills: [
+      "Feature Extraction",
+      "Maps + Geolocation",
+      "Search + Recommendations",
+      "Multiplayer Networking",
+      "Rapid Shipping",
+    ],
+  },
 ];
 
-import { useState, useEffect } from "react";
-
-function Skills() {
-  const [isMobile, setIsMobile] = useState(false);
-  const [columnCount, setColumnCount] = useState(3);
-
-  useEffect(() => {
-    let timeoutId;
-    const checkViewport = () => {
-      const width = window.innerWidth;
-      setIsMobile(width < 768);
-      setColumnCount(width < 640 ? 4 : 5);
-    };
-
-    const debouncedCheckViewport = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(checkViewport, 100);
-    };
-
-    checkViewport();
-    window.addEventListener("resize", debouncedCheckViewport);
-    return () => {
-      window.removeEventListener("resize", debouncedCheckViewport);
-      clearTimeout(timeoutId);
-    };
-  }, []);
-
-  var spacing = 150;
-  const positions = [];
-  let layer = 0, countInLayer = 0, maxInLayer = 1;
-
-  for (let i = 0; i < skills.length; i++) {
-    countInLayer++;
-    if (countInLayer >= maxInLayer) {
-      countInLayer = 0;
-      layer++;
-      maxInLayer = layer * 6;
-    }
-    const angle = (countInLayer / maxInLayer) * (2 * Math.PI);
-    const x = Math.cos(angle) * layer * spacing;
-    const y = Math.sin(angle) * layer * spacing;
-    positions.push({ x, y });
-  }
-
+function SkillPill({ skill }) {
   return (
-    <div className={`bg-[#6247AA] text-white flex flex-col justify-center items-center px-[5vw] py-[3vh] relative transition-all duration-300 ${isMobile ? "h-auto gap-8" : "h-screen overflow-hidden"}`} id="skills">
-      <p className={`text-3xl sm:text-5xl font-akshar text-center z-10 ${isMobile ? "" : "absolute top-[47vh]"}`}>Skills</p>
-
-      <div className={`${isMobile ? "w-full flex justify-center gap-4 px-4" : "relative w-full h-full flex justify-center items-center"}`}>
-        {isMobile ? (
-          (() => {
-            const columns = Array.from({ length: columnCount }, () => []);
-
-            skills.forEach((skill, i) => {
-              columns[i % columnCount].push(skill);
-            });
-
-            return columns.map((colSkills, colIndex) => (
-              <div key={colIndex} className={`flex flex-col gap-4 ${colIndex % 2 === 1 ? "mt-12" : ""}`}>
-                {colSkills.map((skill, index) => (
-                  <motion.div
-                    key={skill.id}
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    whileInView={{ opacity: 1, scale: 1, transition: { duration: 0.3, delay: (colIndex + index) * 0.05 } }}
-                  >
-                    <motion.div
-                      className="flex justify-center items-center bg-white rounded-full shadow-lg cursor-pointer p-3"
-                      whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-                      whileTap={{ scale: 0.95, transition: { duration: 0.1 } }}
-                    >
-                      <div className="scale-75">
-                        {skill.icon}
-                      </div>
-                    </motion.div>
-                  </motion.div>
-                ))}
-              </div>
-            ));
-          })()
-        ) : (
-          skills.map((skill, index) => (
-            <motion.div
-              key={skill.id}
-              className="absolute flex justify-center items-center"
-              initial={{ x: 0, y: 0, opacity: 0, scale: 0 }}
-              whileInView={{
-                x: positions[index].x,
-                y: positions[index].y,
-                opacity: 1,
-                scale: 1,
-                transition: {
-                  type: "spring",
-                  stiffness: 100,
-                  damping: 10,
-                  delay: index * 0.2,
-                },
-              }}
-            >
-              <motion.div
-                className="flex justify-center items-center bg-white rounded-full shadow-lg cursor-pointer p-4"
-                whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-                whileTap={{ scale: 0.95, transition: { duration: 0.1 } }}
-              >
-                <div>
-                  {skill.icon}
-                </div>
-              </motion.div>
-            </motion.div>
-          ))
-        )}
-      </div>
-    </div>
-  )
+    <span className="border border-[#29415c] bg-[#0b1626] px-2.5 py-1.5 font-mono text-[0.68rem] font-semibold leading-none text-slate-200 sm:text-xs">
+      {skill}
+    </span>
+  );
 }
 
-export default Skills
+function DesktopBranch({ branch, index }) {
+  return (
+    <article
+      className={`absolute w-80 border border-[#1d3148] bg-[#07111f] p-4 shadow-2xl shadow-black/25 ${branch.position}`}
+      style={{ "--branch-accent": branch.accent }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ delay: 0.08 * index, duration: 0.45 }}
+      >
+        <div className="mb-3 flex items-center gap-3">
+          <span className="h-2.5 w-2.5 bg-[var(--branch-accent)] shadow-[0_0_20px_var(--branch-accent)]" />
+          <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.18em] text-white">
+            {branch.title}
+          </h3>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {branch.skills.map((skill) => (
+            <SkillPill key={skill} skill={skill} />
+          ))}
+        </div>
+      </motion.div>
+    </article>
+  );
+}
+
+function DesktopSkillMap() {
+  return (
+    <div className="relative hidden min-h-[820px] lg:block">
+      <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <filter id="skills-glow">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        {skillBranches.map((branch, index) => {
+          const [x1, y1, x2, y2] = branch.line;
+
+          return (
+            <motion.line
+              key={branch.title}
+              x1={`${x1}%`}
+              y1={`${y1}%`}
+              x2={`${x2}%`}
+              y2={`${y2}%`}
+              stroke={branch.accent}
+              strokeWidth="1.5"
+              strokeDasharray="7 9"
+              filter="url(#skills-glow)"
+              initial={{ pathLength: 0, opacity: 0 }}
+              whileInView={{ pathLength: 1, opacity: 0.72 }}
+              viewport={{ once: true, amount: 0.45 }}
+              transition={{ delay: 0.08 * index, duration: 0.7 }}
+            />
+          );
+        })}
+      </svg>
+
+      <div className="absolute left-1/2 top-1/2 z-10 h-48 w-48 -translate-x-1/2 -translate-y-1/2">
+        <motion.div
+          className="grid h-full w-full place-items-center border border-cyan-200/40 bg-[#07111f]/90 text-center shadow-[0_0_60px_rgba(125,211,252,0.22)]"
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true, amount: 0.6 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div>
+            <h2 id="skills-heading" className="font-mono text-4xl font-semibold text-white">
+              Skills
+            </h2>
+            <p className="mt-3 font-mono text-xs uppercase tracking-[0.22em] text-cyan-200/75">
+              used in projects
+            </p>
+          </div>
+        </motion.div>
+      </div>
+
+      {skillBranches.map((branch, index) => (
+        <DesktopBranch key={branch.title} branch={branch} index={index} />
+      ))}
+    </div>
+  );
+}
+
+function MobileSkillMap() {
+  return (
+    <div className="lg:hidden">
+      <div className="mx-auto mb-8 grid h-36 w-36 place-items-center border border-cyan-200/40 bg-[#07111f]/90 text-center shadow-[0_0_50px_rgba(125,211,252,0.2)]">
+        <div>
+          <h2 className="font-mono text-3xl font-semibold text-white">
+            Skills
+          </h2>
+          <p className="mt-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-cyan-200/75">
+            project stack
+          </p>
+        </div>
+      </div>
+
+      <div className="relative grid gap-4 pl-5">
+        <div className="absolute bottom-0 left-1 top-0 w-px bg-gradient-to-b from-cyan-200/0 via-cyan-200/40 to-cyan-200/0" />
+        {skillBranches.map((branch, index) => (
+          <motion.article
+            key={branch.title}
+            className="relative border border-white/10 bg-[#020617]/82 p-4"
+            style={{ "--branch-accent": branch.accent }}
+            initial={{ opacity: 0, x: -10 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ delay: 0.04 * index, duration: 0.35 }}
+          >
+            <span className="absolute -left-[1.55rem] top-5 h-3 w-3 bg-[var(--branch-accent)] shadow-[0_0_18px_var(--branch-accent)]" />
+            <h3 className="mb-3 font-mono text-sm font-semibold uppercase tracking-[0.16em] text-white">
+              {branch.title}
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {branch.skills.map((skill) => (
+                <SkillPill key={skill} skill={skill} />
+              ))}
+            </div>
+          </motion.article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Skills() {
+  return (
+    <section
+      className="relative scroll-mt-20 overflow-hidden bg-[#07111f] px-[5vw] py-16 text-white sm:py-20"
+      id="skills"
+      aria-labelledby="skills-heading"
+    >
+      <div className="absolute inset-0 terminal-grid opacity-35" />
+      <div className="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 border border-cyan-200/10 opacity-60" />
+      <div className="absolute left-1/2 top-1/2 h-[48rem] w-[48rem] -translate-x-1/2 -translate-y-1/2 border border-emerald-200/10 opacity-40" />
+
+      <div className="relative mx-auto max-w-7xl">
+        <p className="mb-6 font-mono text-xs font-semibold uppercase tracking-[0.28em] text-[#7dd3fc] lg:absolute lg:left-0 lg:top-0 lg:z-20 lg:mb-0">
+          02 / Stack
+        </p>
+        <DesktopSkillMap />
+        <MobileSkillMap />
+      </div>
+    </section>
+  );
+}
+
+export default Skills;

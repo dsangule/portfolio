@@ -1,71 +1,86 @@
-import Project from "./Project"
+"use client";
 
-function Projects() {
+import { useMemo, useState } from "react";
+import CodeTerminal from "@/components/CodeTerminal";
+import { featuredProjects, projectCategories, projects } from "@/data/projects";
+import Project from "./Project";
 
-  const projects = [
-    {
-      key: 1,
-      title: "First Responders Alliance",
-      desc: "A project made for hack genesis, an online hackathon conducted on Devfolio.",
-      imgsrc: "/projects/void-hack-genesis.png",
-      link: "https://github.com/dsangule/void-hack-genesis",
-    },
-    {
-      key: 2,
-      title: "Respiratory Signal Classification",
-      desc: "Presented abstract at ISoE-2025 (https://isoe-2025.org/). Implemented HPSS, extracted 237 features and trained XGBoost and LightGBM models. Utilized Borderline SMOTE and Bayesian Optimization to boost model accuracy to 92.35%, validating the effectiveness of spectral decomposition over standard DSP techniques.",
-      imgsrc: "",
-      link: "",
-    },
-    {
-      key: 3,
-      title: "RoboWars",
-      desc: "A First Person Shooter multiplayer game made using Unity engine for Student Mentorship Programme by Loop Club of School of Engineering, Jawaharlal Nehru University, Delhi.",
-      imgsrc: "/projects/robo-wars.png",
-      link: "https://dsangule.itch.io/robowars",
-    },
-    {
-      key: 4,
-      title: "PixNity",
-      desc: "A lightweight and intuitive desktop application for image processing, built using PyQt6 and OpenCV. It offers a set of interactive filters and effects that can be applied in real-time with an easy-to-use GUI.",
-      imgsrc: "/projects/pixnity.png",
-      link: "https://github.com/dsangule/PixNity",
-    },
-    {
-      key: 5,
-      title: "Diseased Plant Image Classification",
-      desc: "Utilized pretrained models (ResNet, EfficientNetV2, ViT, GoogleNet) with modified classification layers to classify diseased plant images. Implemented transfer learning techniques to improve plant disease detection accuracy across diverse agricultural datasets.",
-      imgsrc: "",
-      link: "",
-    },
-    {
-      key: 6,
-      title: "Veil of the Ancients - Game Jam submission",
-      desc: "Gather mystical resources and perform ancient rituals to protect a peaceful forest from a looming supernatural storm in this top-down action RPG.",
-      imgsrc: "/projects/veil-of-the-ancients.png",
-      link: "https://itch.io/jam/brackeys-12/rate/2974149",
-    },
-    {
-      key: 7,
-      title: "Detective Moo",
-      desc: "Moo has put on their detective hat again to solve the new mystery on the farm. Play as detective moo, explore the world and interact with other animals to crack the case. Lookout for hidden secrets!",
-      imgsrc: "/projects/detective-moo.png",
-      link: "https://abstractxan.itch.io/detective-moo-ep1",
-    },
-  ]
+function Projects({
+  description = "Projects across vision, signal processing, web products, systems, tools, and games.",
+  eyebrow = "01 / Work",
+  heading = "Selected Work",
+  initialCategory = "Featured",
+  terminalTitle = "work@filter",
+}) {
+  const [activeCategory, setActiveCategory] = useState(initialCategory);
+
+  const visibleProjects = useMemo(() => {
+    if (activeCategory === "Featured") return featuredProjects;
+    if (activeCategory === "All") return projects;
+    return projects.filter((p) => p.category === activeCategory);
+  }, [activeCategory]);
+
+  const filterLoopLines = [
+    `${activeCategory.toLowerCase()} view stays scannable`,
+    `${visibleProjects.length} project cards in this set`,
+    "filters group the work by signal",
+    "open details for build notes",
+  ];
 
   return (
-    <div className="bg-white min-h-[50vh] px-[5vw] py-[3vw]" id="projects">
-      <p className="text-3xl sm:text-5xl font-akshar text-center mb-8">Projects</p>
-      <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-        {projects.map((project) => {
-          return <div key={project.key} className="break-inside-avoid">
-            <Project item={project} />
+    <section id="projects" className="px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+
+        <div className="mb-10 grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-end">
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.3em] text-violet-500">
+              {eyebrow}
+            </p>
+            <h2 className="font-oswald text-4xl font-bold uppercase tracking-tight text-neutral-100 sm:text-5xl">
+              {heading}
+            </h2>
+            <p className="mt-3 max-w-xl font-akshar text-lg leading-relaxed text-neutral-400">
+              {description}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {projectCategories.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wide transition-all duration-200 ${
+                    activeCategory === category
+                      ? "border border-violet-500 bg-violet-500 text-black"
+                      : "border border-white/[0.1] text-neutral-500 hover:border-white/20 hover:text-neutral-200"
+                  }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
           </div>
-        })}
+
+          <CodeTerminal
+            title={terminalTitle}
+            compact
+            accent="#a78bfa"
+            lines={[
+              `select '${activeCategory}'`,
+              `render ${visibleProjects.length} projects`,
+              { text: "source and demos linked", output: true },
+            ]}
+            loopLines={filterLoopLines}
+          />
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {visibleProjects.map((project) => (
+            <Project key={project.slug} item={project} />
+          ))}
+        </div>
       </div>
-    </div>
-  )
+    </section>
+  );
 }
 
-export default Projects
+export default Projects;
