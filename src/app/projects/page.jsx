@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 export const metadata = {
   title: "Projects | Devansh Sangule",
   description:
-    "All projects by Devansh Sangule across software, vision, signal processing, games, tools, systems, and web products.",
+    "All projects by Devansh Sangule across applied AI, systems, and software engineering.",
 };
 
 export default function ProjectsPage() {
@@ -25,9 +25,9 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
-            A full index of {projects.length} projects across vision, signal
-            processing, web products, systems, tools, and games. Filter by
-            domain, or dive straight into a case study.
+            A full index of {projects.length} projects across applied ML, vision,
+            systems, web products, and games. Filter by domain, or dive straight
+            into a case study.
           </p>
         </Reveal>
 

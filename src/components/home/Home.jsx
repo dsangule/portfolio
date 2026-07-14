@@ -49,16 +49,22 @@ function ChapterRail() {
   }, []);
 
   return (
-    <nav className="fixed left-8 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
+    <nav className="fixed left-6 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
       <ul className="space-y-4">
         {CHAPTERS.map((c, i) => {
           const on = active === c.id;
           return (
             <li key={c.id}>
-              <a href={`#${c.id}`} className="group flex items-center gap-3">
+              <a
+                href={`#${c.id}`}
+                aria-label={c.label}
+                className="group flex items-center gap-2 xl:gap-2 2xl:gap-3"
+              >
                 <span
                   className={`h-px transition-all duration-500 ease-out-expo ${
-                    on ? "w-8 bg-[var(--accent)]" : "w-4 bg-[var(--line-2)] group-hover:w-6"
+                    on
+                      ? "w-6 bg-[var(--accent)] 2xl:w-8"
+                      : "w-3 bg-[var(--line-2)] group-hover:w-4 xl:w-3 2xl:w-4"
                   }`}
                 />
                 <span
@@ -66,10 +72,15 @@ function ChapterRail() {
                     on ? "text-fg" : "text-faint group-hover:text-muted"
                   }`}
                 >
-                  <span className="tnum mr-2 opacity-50">
-                    {String(i + 1).padStart(2, "0")}
+                  <span className="hidden 2xl:inline">
+                    <span className="tnum mr-2 opacity-50">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {c.label}
                   </span>
-                  {c.label}
+                  <span className="inline 2xl:hidden">
+                    <span className="tnum opacity-50">{String(i + 1).padStart(2, "0")}</span>
+                  </span>
                 </span>
               </a>
             </li>
@@ -111,7 +122,7 @@ function Hero() {
               <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] [animation:pulse-soft_2.4s_ease-in-out_infinite]" />
             </span>
             <span className="font-mono text-[0.66rem] uppercase tracking-[0.3em]">
-              Available for engineering roles &amp; collaborations
+              Available for AI Engineer and SDE opportunities
             </span>
           </motion.div>
 
@@ -119,7 +130,7 @@ function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="mt-7 font-serif font-light leading-[0.92] tracking-tighter2 text-fg"
+            className="mt-7 font-serif font-light leading-[1.00] tracking-tighter2 text-fg"
             style={{ fontSize: "clamp(3.2rem, 11vw, 9.5rem)" }}
           >
             <span className="block overflow-hidden">
@@ -132,7 +143,7 @@ function Hero() {
                 Devansh
               </motion.span>
             </span>
-            <span className="block overflow-hidden">
+            <span className="relative block overflow-visible pb-1">
               <motion.span
                 className="block italic text-muted"
                 initial={{ y: "110%" }}
@@ -153,9 +164,9 @@ function Hero() {
               transition={{ duration: 0.9, delay: 0.5 }}
               className="max-w-md text-pretty text-base leading-relaxed text-muted sm:text-lg"
             >
-              Electronics &amp; communication engineer working across applied ML,
-              computer vision, signal processing, systems and games — turning
-              hard signals into software you can open and run.
+              AI engineer shipping full-stack software across applied ML,
+              computer vision, signal systems, and web products — from
+              research prototypes to shippable user-facing experiences.
             </motion.p>
 
             <motion.div
@@ -204,7 +215,7 @@ function Hero() {
 /* ───────────────────────── Ethos (pinned word reveal) ───────────────────────── */
 
 const ETHOS =
-  "I prototype fast, measure honestly, and ship work you can open, run, and inspect — from a 238-feature respiratory classifier to a networked FPS to a custom game engine.";
+  "I prototype fast, measure honestly, and ship work you can open, run, and inspect — from a desktop CV workflow to a networked FPS to a deployed response system.";
 
 function EthosWord({ word, progress, range }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -366,7 +377,7 @@ function SelectedWork() {
 const CAPABILITIES = [
   {
     title: "Applied ML & signal processing",
-    blurb: "Feature engineering, gradient boosting, and Bayesian tuning on real signal data — HPSS branches, 238 features, balanced classes.",
+    blurb: "Feature engineering, gradient boosting, and Bayesian tuning on real signal data — HPSS branches, 237 features, balanced classes.",
     tags: ["Python", "XGBoost", "LightGBM", "HPSS", "Wavelets", "PyTorch"],
   },
   {
@@ -381,7 +392,7 @@ const CAPABILITIES = [
   },
   {
     title: "Systems & game development",
-    blurb: "Below the framework line — rendering loops, ECS, multiplayer networking, build tooling and shipped game-jam builds.",
+    blurb: "Below the framework line — rendering loops, ECS, multiplayer networking, and shipped game builds.",
     tags: ["C / C++", "OpenGL", "Unity", "Photon", "Godot", "Go", "Redis"],
   },
 ];
@@ -441,11 +452,25 @@ function Capabilities() {
 
 /* ───────────────────────── Background (drawing timeline) ───────────────────────── */
 
-function TimelineRow({ item }) {
+function TimelineRow({ item, align = "mobile" }) {
+  const showMarker = align === "mobile";
+  const isWork = align === "work";
+
   return (
-    <Reveal y={22} className="relative grid gap-2 pb-12 pl-10 sm:grid-cols-[auto_1fr] sm:gap-8 sm:pl-12">
-      <span className="absolute left-[7px] top-1.5 z-10 h-2.5 w-2.5 rounded-full border border-[var(--accent)] bg-[var(--bg)]" />
-      <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-faint sm:w-40 sm:text-right">
+    <Reveal
+      y={22}
+      className={`relative grid gap-2 pb-12 ${showMarker ? "pl-10 sm:grid-cols-[auto_1fr] sm:gap-8 sm:pl-12" : ""} ${
+        isWork ? "sm:text-right sm:justify-items-end" : align === "education" ? "sm:text-left" : ""
+      }`}
+    >
+      {showMarker && (
+        <span className="absolute left-[7px] top-1.5 z-10 h-2.5 w-2.5 rounded-full border border-[var(--accent)] bg-[var(--bg)]" />
+      )}
+      <p
+        className={`font-mono text-[0.62rem] uppercase tracking-[0.18em] text-faint ${
+          showMarker ? "sm:w-40 sm:text-right" : ""
+        }`}
+      >
         {item.meta}
       </p>
       <div>
@@ -457,6 +482,29 @@ function TimelineRow({ item }) {
   );
 }
 
+function TimelineYearGroup({ year, workEntries, educationEntries }) {
+  return (
+    <div className="grid gap-6 pb-12 pt-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-8">
+      <div className="space-y-8">
+        {workEntries.map((item) => (
+          <TimelineRow key={`${item.title}-${item.org}`} item={item} align="work" />
+        ))}
+      </div>
+
+      <div className="relative flex h-full flex-col items-center pt-1">
+        <span className="h-2.5 w-2.5 rounded-full border border-[var(--accent)] bg-[var(--bg)]" />
+        <span className="mt-2 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-faint">{year}</span>
+      </div>
+
+      <div className="space-y-8">
+        {educationEntries.map((item) => (
+          <TimelineRow key={`${item.title}-${item.org}`} item={item} align="education" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function BackgroundSection() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -464,7 +512,39 @@ function BackgroundSection() {
     offset: ["start 0.7", "end 0.85"],
   });
   const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 28 });
-  const rows = [...experiences, ...education];
+
+  const parseYears = (text) => {
+    const years = text.match(/\d{4}/g) || [];
+    if (years.length === 1) return { start: Number(years[0]), end: Number(years[0]) };
+    if (years.length >= 2) return { start: Number(years[0]), end: Number(years[1]) };
+    return { start: 0, end: 0 };
+  };
+
+  const timelineEntries = [
+    ...experiences.map((item) => ({ ...item, kind: "work", ...parseYears(item.meta) })),
+    ...education.map((item) => ({ ...item, kind: "education", ...parseYears(item.meta) })),
+  ]
+    .sort((a, b) => {
+      if (b.end !== a.end) return b.end - a.end;
+      if (b.start !== a.start) return b.start - a.start;
+      return a.kind === "work" ? -1 : 1;
+    });
+
+  const groupedByYear = timelineEntries.reduce((acc, item) => {
+    const group = acc.get(item.end) || { year: item.end, workEntries: [], educationEntries: [] };
+    if (item.kind === "work") group.workEntries.push(item);
+    else group.educationEntries.push(item);
+    acc.set(item.end, group);
+    return acc;
+  }, new Map());
+
+  const timelineGroups = [...groupedByYear.values()]
+    .map((group) => ({
+      ...group,
+      workEntries: group.workEntries.sort((a, b) => b.start - a.start),
+      educationEntries: group.educationEntries.sort((a, b) => b.start - a.start),
+    }))
+    .sort((a, b) => b.year - a.year);
 
   return (
     <section id="background" className="scroll-mt-24 py-28 sm:py-36">
@@ -477,14 +557,31 @@ function BackgroundSection() {
         </h2>
 
         <div ref={ref} className="relative">
-          <div className="absolute bottom-0 left-[12px] top-2 w-px bg-[var(--line)]" />
+          <div className="absolute bottom-0 left-[12px] top-2 hidden w-px bg-[var(--line)] sm:left-1/2 sm:block sm:-translate-x-1/2" />
+          <div className="absolute bottom-0 left-[12px] top-2 h-full w-px bg-[var(--line)] sm:hidden" />
           <motion.div
             style={{ scaleY }}
-            className="absolute bottom-0 left-[12px] top-2 w-px origin-top bg-[var(--accent)]/60"
+            className="absolute bottom-0 left-[12px] top-2 w-px origin-top bg-[var(--accent)]/60 sm:hidden"
           />
-          {rows.map((item, i) => (
-            <TimelineRow key={item.title + i} item={item} />
-          ))}
+          <motion.div
+            style={{ scaleY }}
+            className="absolute bottom-0 left-1/2 top-2 hidden w-px origin-top -translate-x-1/2 bg-[var(--accent)]/60 sm:block"
+          />
+          <div className="block sm:hidden">
+            {timelineEntries.map((item, i) => (
+              <TimelineRow key={`${item.title}-${item.org}-${i}`} item={item} />
+            ))}
+          </div>
+          <div className="hidden sm:block">
+            {timelineGroups.map((group) => (
+              <TimelineYearGroup
+                key={group.year}
+                year={group.year}
+                workEntries={group.workEntries}
+                educationEntries={group.educationEntries}
+              />
+            ))}
+          </div>
         </div>
 
         <Reveal y={20} className="mt-10">
@@ -493,13 +590,29 @@ function BackgroundSection() {
           </p>
           <div className="flex flex-wrap gap-2">
             {certifications.map((c) => (
-              <span
-                key={c.title}
-                className="rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs text-muted"
-              >
-                {c.title}
-                <span className="ml-2 font-mono text-faint">{c.year}</span>
-              </span>
+              c.link ? (
+                <a
+                  key={c.title}
+                  href={c.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-[var(--accent)] hover:text-fg"
+                >
+                  {c.title}
+                  <span className="ml-2 inline-flex items-center gap-1 font-mono text-faint">
+                    {c.year}
+                    <span className="transition-transform duration-300 group-hover:translate-x-0.5">↗</span>
+                  </span>
+                </a>
+              ) : (
+                <span
+                  key={c.title}
+                  className="rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs text-muted opacity-80"
+                >
+                  {c.title}
+                  <span className="ml-2 font-mono text-faint">{c.year}</span>
+                </span>
+              )
             ))}
           </div>
         </Reveal>
@@ -529,17 +642,15 @@ function Contact() {
         </Reveal>
 
         <Reveal delay={0.15} className="mt-10">
-          <Magnetic>
-            <a
-              href="mailto:dsangule@gmail.com"
-              className="group inline-flex items-center gap-3 font-serif text-3xl font-light tracking-tight text-fg sm:text-5xl"
-            >
-              <span className="link-underline pb-1">dsangule@gmail.com</span>
-              <span className="text-2xl text-faint transition-transform duration-300 group-hover:translate-x-1 group-hover:text-fg">
-                ↗
-              </span>
-            </a>
-          </Magnetic>
+          <a
+            href="mailto:dsangule@gmail.com"
+            className="group inline-flex items-center gap-3 font-serif text-3xl font-light tracking-tight text-fg sm:text-5xl"
+          >
+            <span className="link-underline pb-1">dsangule@gmail.com</span>
+            <span className="text-2xl text-faint transition-transform duration-300 group-hover:translate-x-1 group-hover:text-fg">
+              ↗
+            </span>
+          </a>
         </Reveal>
 
         <Reveal delay={0.2} className="mt-12 flex flex-wrap gap-x-10 gap-y-3 border-t border-[var(--line)] pt-8">

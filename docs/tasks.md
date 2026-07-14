@@ -10,6 +10,9 @@
 
 - [Gitignore Bloat Management](tasks/gitignore-bloat-management.md) completed on 2026-07-13.
 - [Graphify Output Ignore](tasks/graphify-output-ignore.md) completed on 2026-07-13.
+- [AI Engineer and SDE Content Positioning](tasks/positioning-for-ai-sde-content.md) completed on 2026-07-14.
+- [Resume Content Synchronization](tasks/resume-content-synchronization.md) completed on 2026-07-14.
+- [Remove Inaccurate Portfolio Claims](tasks/remove-portfolio-false-claims.md) completed on 2026-07-14.
 - [Solid UI Refinement](tasks/solid-ui-refinement.md) completed on 2026-05-10.
 - [Remove Persistent Core](tasks/remove-persistent-core.md) completed on 2026-05-10.
 - [Selected Work Flow Simplification](tasks/selected-work-flow-simplification.md) completed on 2026-05-10.
@@ -40,6 +43,8 @@
 - [AI Portfolio Style Directions](tasks/ai-portfolio-style-directions.md) completed on 2026-05-07.
 - [AI Engineering Role Redesign](tasks/ai-engineering-role-redesign.md) completed on 2026-05-07.
 - [Employer-Facing Portfolio Story](tasks/employer-facing-portfolio-story.md) completed on 2026-05-07.
+- [Background Timeline + Certification Link Support](tasks/background-timeline-cert-links.md) completed on 2026-07-14.
+- [Get in touch button link update](tasks/get-in-touch-button-link-update.md) completed on 2026-07-14.
 - [Obsidian Project Copy Enrichment](tasks/obsidian-project-copy-enrichment.md) completed on 2026-05-07.
 - [Unique Animated Portfolio Redesign](tasks/unique-animated-portfolio-redesign.md) completed on 2026-05-07.
 - [Implement Portfolio Improvements](tasks/implement-portfolio-improvements.md) completed on 2026-05-07.

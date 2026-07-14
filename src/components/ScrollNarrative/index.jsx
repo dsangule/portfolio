@@ -235,7 +235,7 @@ function IntroSection() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7 }}
         >
-          Full-stack · ML · Systems
+          AI Engineering · Full-stack · Systems
         </motion.p>
 
         <motion.h1
@@ -264,8 +264,8 @@ function IntroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.55 }}
         >
-          I build software that turns signals, images, games, and web ideas into
-          usable products.
+          I build software systems that turn signals, images, games, and web ideas
+          into shipped AI-enabled products with practical deployment and testable outputs.
         </motion.p>
 
         <motion.div
@@ -294,7 +294,7 @@ function IntroSection() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
         >
-          B.Tech ECE · Jawaharlal Nehru University · New Delhi
+          B.Tech · Electronics and Communication Engineering · JNU
         </motion.p>
       </div>
     </section>

@@ -46,49 +46,78 @@ export const experiences = [
     org: "Xcentro",
     meta: "Jan 2026 – May 2026",
     detail:
-      "Built a PO-invoice matching system with human-in-the-loop review using Python extraction and Gemini LLM calls, reducing LLM spend by ~60%. Designed Go orchestration, Redis queues, S3 ingestion, SKU mapping algorithms, and a React/Tailwind review dashboard.",
+      "Built a PO-invoice matching system with human-in-the-loop review using deterministic Python extraction and selective Gemini LLM calls, reducing LLM API spend by roughly 60%. Designed Go microservice orchestration with containerized Python OCR workers, Redis queues, distributed locks, retries, and dead-letter handling for production reliability. Implemented description-based SKU matching for many-to-many invoice reconciliation and shipped an interactive React/Tailwind review dashboard with Amazon S3 document ingestion.",
   },
   {
     title: "AI / ML Intern",
     org: "MPOnline Limited",
     meta: "Jun 2025 – Jul 2025",
     detail:
-      "Developed an AI-based tourism guide using Python and ReactJS. Implemented text-to-speech with AI generative voice modulation for dynamic audio responses.",
+      "Developed an AI-based tourism guide using Python and ReactJS, including AI-driven digital assistance flows. Implemented text-to-speech with generative voice modulation for dynamic, realistic responses.",
   },
   {
     title: "Full Stack Web Development Intern",
     org: "AlignTogether Solutions",
     meta: "Jun 2023 – Aug 2023",
     detail:
-      "Built a referral system using AdonisJS and MySQL. Delivered responsive Next.js pages with Chakra UI and Ant Design. Improved eCommerce authentication UX with enhanced login flows.",
+      "Built a referral system using AdonisJS and MySQL, including optimized backend query performance. Delivered responsive Next.js pages with Chakra UI and Ant Design, and improved eCommerce authentication UX through reusable login components.",
   },
 ];
 
 export const education = [
   {
-    title: "B.Tech, Electronics and Communication Engineering",
+    title: "Bachelor of Technology in Electronics and Communication Engineering",
     org: "Jawaharlal Nehru University",
-    meta: "2022 – Present",
+    meta: "2022 – 2026",
     detail:
-      "Engineering foundation with projects across web applications, data/ML, signal processing, game systems, and interactive interfaces.",
+      "Completed alongside internships and academic work; focused on applied systems, ML, and interactive engineering.",
   },
   {
     title: "Research — Respiratory Signal Detection",
     org: "Presented at ISoE-2025",
-    meta: "Conference Abstract",
+    meta: "Presented in 2025",
     detail:
-      "HPSS-based audio classification using 238 engineered features, XGBoost/LightGBM, SMOTE balancing, and Bayesian optimization. Reached 92.35% accuracy.",
+      "HPSS-based audio classification using 237 engineered features, XGBoost/LightGBM, SMOTE balancing, and Bayesian optimization. Reached 92.35% accuracy.",
   },
 ];
 
 export const certifications = [
-  { title: "Python: Coding Guidelines, Tools, Tests and Packages", year: "2025" },
-  { title: "Taking Python to Production", year: "2025" },
-  { title: "Data Science Course: Complete Data Science Bootcamp", year: "2025" },
-  { title: "Mastering Data Structures and Algorithms using C and C++", year: "2024" },
-  { title: "Next.js and React: The Complete Guide", year: "2023" },
-  { title: "Front-End Web Developer Bootcamp", year: "2023" },
-  { title: "Beginning C++ Programming", year: "2022" },
+  {
+    title:
+      "Python: Coding Guidelines, Tools, Tests and Packages (PEP8, Black, Static Typing with MyPy, Unit Testing, CI/CD with GitHub Actions)",
+    year: "2024",
+    link: "https://www.udemy.com/certificate/UC-ee4b318c-af8d-4b28-aebd-92b28b2d2683/",
+  },
+  {
+    title: "Taking Python to Production",
+    year: "2025",
+    link: "https://www.udemy.com/certificate/UC-d98b5cdc-a63e-40c8-b730-3ecf56cde40b/",
+  },
+  {
+    title: "Data Science Course: Complete Data Science Bootcamp",
+    year: "2025",
+    link: "https://www.udemy.com/certificate/UC-df039998-eefc-4f50-865a-de166fb1c9f2/",
+  },
+  {
+    title: "Mastering Data Structures and Algorithms using C and C++",
+    year: "2024",
+    link: "https://www.udemy.com/certificate/UC-717cd9ea-9ef3-413f-8c68-377fa09a6d9e/",
+  },
+  {
+    title: "Next.js and React: The Complete Guide",
+    year: "2023",
+    link: "https://www.udemy.com/certificate/UC-1480b247-666c-4199-ba71-c60c3ead0463/",
+  },
+  {
+    title: "Front-End Web Developer Bootcamp",
+    year: "2023",
+    link: "https://www.udemy.com/certificate/UC-7bb3798f-38d6-4d70-ac4a-91fee9a0fd6a/",
+  },
+  {
+    title: "Beginning C++ Programming",
+    year: "2022",
+    link: "https://www.udemy.com/certificate/UC-81dad571-cac1-4627-a824-93c8bc6b763f/",
+  },
 ];
 
 export const projectCategories = ["Featured", "All", "Applied ML", "Computer Vision", "Research", "Product", "Systems", "Games", "Tools"];
@@ -104,7 +133,7 @@ export const projects = [
     featured: true,
     year: "2025",
     status: "Built",
-    role: "Desktop app developer",
+    role: "Desktop application engineer",
     summary:
       "A desktop image-processing workbench built with PyQt6 and OpenCV for loading, navigating, filtering, edge-detecting, converting, and saving images.",
     description:
@@ -137,6 +166,43 @@ export const projects = [
     ],
   },
   {
+    slug: "void-bot",
+    title: "Void Bot",
+    category: "Applied ML",
+    lab: "rag",
+    shortCode: "VB",
+    accent: "#a3e635",
+    featured: false,
+    year: "2025",
+    status: "Research-to-product prototype",
+    role: "AI automation engineer",
+    summary:
+      "Multimodal RAG Telegram assistant combining modular ingestion, vector search, and image generation workflows.",
+    description:
+      "Built with an event-driven Telegram bot stack using n8n workflows, Telegram Bot API, Google Drive, Gemini, and Pinecone. The architecture separates ingestion, vector storage, retrieval, and chat/image-generation stages so that retrieval grounding and response composition can evolve independently.",
+    image: "",
+    stack: ["Python", "n8n", "Telegram Bot API", "Gemini", "Pinecone", "Vector Search", "Google Drive"],
+    links: [],
+    highlights: [
+      "Implemented multimodal RAG flow with chunking and retrieval using Gemini embeddings and Pinecone vector search.",
+      "Built modular workflow boundaries between data ingestion, retrieval, chat synthesis, and media generation.",
+      "Designed a domain-aware context pipeline so responses are grounded and topic-specific.",
+    ],
+    terminalLines: [
+      "ingest.documents('/workspace')",
+      "embed = gemini.get_embeddings(chunks)",
+      "ctx = pinecone.similarity_search(query)",
+      "reply = rag.compose(ctx, user_prompt)",
+      { text: "telegram query resolved", output: true },
+    ],
+    terminalLoopLines: [
+      "telegram events enter the workflow",
+      "embeddings index semantic chunks",
+      "pinecone returns ranked context",
+      "response is grounded and concise",
+    ],
+  },
+  {
     slug: "respiratory-signal-detection",
     title: "Respiratory Signal Detection",
     category: "Applied ML",
@@ -146,9 +212,9 @@ export const projects = [
     featured: true,
     year: "2025",
     status: "Presented abstract",
-    role: "ML and signal-processing researcher",
+    role: "ML research engineer",
     summary:
-      "A respiratory-audio classification pipeline using HPSS branches, 238 engineered features, SMOTE balancing, XGBoost/LightGBM, and Bayesian optimization.",
+      "A respiratory-audio classification system using HPSS decomposition, 237 engineered features, SMOTE balancing, and Bayesian-optimized gradient boosting.",
     description:
       "This research project applies signal processing and machine learning to respiratory audio classification. The pipeline normalizes audio, separates original, harmonic, and percussive representations with HPSS, extracts statistical, spectral, temporal, cepstral, chroma, and wavelet features, then trains tuned gradient-boosting classifiers with class-balancing support.",
     image: "",
@@ -156,15 +222,15 @@ export const projects = [
     links: [],
     highlights: [
       "Designed the signal flow around original, harmonic, and percussive branches before feature extraction.",
-      "Compared compact 27-feature, 76-feature, and expanded 238-feature dataset variants.",
+      "Compared compact 27-feature, 76-feature, and expanded 237-feature dataset variants.",
       "Included MFCC, GTCC, deltas, chroma, spectral statistics, temporal energy, and discrete/continuous wavelet descriptors.",
       "Used SMOTE-style balancing and Bayesian hyperparameter tuning around XGBoost and LightGBM.",
     ],
     terminalLines: [
       "resp.load_audio(batch)",
       "split = original + harmonic + percussive",
-      "extract 238 signal features",
-      "tune boosters with bayes search",
+      "extract 237 signal features",
+      "tune boosters with bayes_search",
       { text: "respiratory classes scored", output: true },
     ],
     terminalLoopLines: [
@@ -186,7 +252,7 @@ export const projects = [
     status: "Hackathon prototype",
     role: "Full-stack web developer",
     summary:
-      "A location-aware emergency coordination prototype built for Hack Genesis to surface nearby response resources and urgent healthcare context.",
+      "A hackathon prototype for emergency coordination that surfaces nearby hospitals and healthcare context through location-aware workflows.",
     description:
       "First Responders Alliance translates an urgent real-world workflow into a focused web app. It combines geolocation, map-based context, Firebase-backed state, and a Next.js interface so emergency information can be captured and nearby response options can be understood quickly.",
     image: "/projects/void-hack-genesis.png",
@@ -625,19 +691,19 @@ export const projects = [
     slug: "devnity",
     title: "DevNity",
     category: "Systems",
-    lab: "engine",
+    lab: "systems",
     shortCode: "DN",
     accent: "#22d3ee",
     featured: false,
     year: "2025",
-    status: "Engine prototype",
-    role: "Game-engine systems developer",
+    status: "Systems prototype",
+    role: "Systems developer",
     summary:
-      "A C++/OpenGL game-engine prototype exploring rendering loops, ECS architecture, input, scene management, physics, scripting, and editor ambitions.",
+      "A C++/OpenGL systems prototype exploring rendering loops, ECS architecture, input, and scene management.",
     description:
-      "DevNity adds a deeper systems and game-technology thread to the portfolio. The project focuses on the building blocks behind engines: OpenGL rendering, entity-component architecture, input handling, scene management, physics integration, scripting, and eventual editor tooling. The value is in learning how game tools are structured below high-level engines like Unity and Godot.",
+      "DevNity adds a systems-focused exploration to the portfolio. It covers OpenGL rendering, entity-component architecture, input handling, scene management, and resource flow design in a lightweight C++ sandbox.",
     image: "",
-    stack: ["C", "C++", "OpenGL", "ECS", "Game Engine"],
+    stack: ["C", "C++", "OpenGL", "ECS", "Real-time graphics"],
     links: [
       {
         label: "Source",
@@ -646,21 +712,21 @@ export const projects = [
       },
     ],
     highlights: [
-      "Explores core engine pieces: rendering loop, ECS, input, scene management, physics, scripting, and resource handling.",
-      "Targets cross-platform thinking across macOS, Linux, Windows, and future WebAssembly ideas.",
-      "Shows willingness to go below Unity/Godot and learn the systems behind game tooling.",
+      "Explores core systems work: rendering loops, ECS, input, and scene management.",
+      "Built as an exploratory sandbox for C++ and OpenGL learning.",
+      "Focuses on practical systems thinking without claiming a full production game engine.",
     ],
     terminalLines: [
-      "engine.init(opengl_context)",
+      "systems.init(opengl_context)",
       "ecs.register(transform, sprite)",
       "scene.update(input, physics)",
-      { text: "custom engine frame drawn", output: true },
+      { text: "systems frame rendered", output: true },
     ],
     terminalLoopLines: [
       "opengl context owns the frame",
-      "ecs keeps objects composable",
+      "ecs keeps systems composable",
       "scene updates drive the loop",
-      "engine internals stay visible",
+      "system components stay inspectable",
     ],
   },
   {

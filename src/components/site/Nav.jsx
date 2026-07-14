@@ -52,8 +52,10 @@ export default function Nav() {
             </Link>
           ))}
           <Link
-            href="mailto:dsangule@gmail.com"
+            href="https://in.linkedin.com/in/dsangule"
             className="ml-1 rounded-full border border-[var(--line-2)] px-4 py-2 text-[0.82rem] font-medium text-fg transition-colors duration-300 hover:bg-fg hover:text-[var(--bg)]"
+            target="_blank"
+            rel="noreferrer"
           >
             Get in touch
           </Link>

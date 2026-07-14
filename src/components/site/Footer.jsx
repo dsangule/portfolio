@@ -23,8 +23,8 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              Engineer building inspectable software across signals, vision,
-              games, and the web. Always open to interesting problems.
+              AI-focused software engineer building inspectable systems across
+              vision, systems, and web products. Open to challenging problems.
             </p>
             <a
               href="mailto:dsangule@gmail.com"
@@ -76,7 +76,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[var(--line)] pt-6 text-xs text-faint sm:flex-row">
           <span>© {new Date().getFullYear()} Devansh Sangule</span>
-          <span className="font-mono">B.Tech ECE · JNU, New Delhi</span>
+          <span className="font-mono">B.Tech, JNU · New Delhi</span>
         </div>
       </div>
 

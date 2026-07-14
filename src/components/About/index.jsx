@@ -4,11 +4,11 @@ import { aboutTerminalLines, profileLinks } from "@/data/projects";
 
 function About() {
   const focusItems = [
-    "Applied ML pipelines",
-    "Computer vision interfaces",
+    "LLMs & Multimodal RAG",
+    "Prompted retrieval systems",
     "Signal-processing research",
-    "Recommendation systems",
-    "Full-stack products",
+    "Computer vision interfaces",
+    "Microservices + queues",
     "Production-minded delivery",
   ];
 
@@ -28,10 +28,10 @@ function About() {
         <div className="grid gap-6 font-akshar text-lg leading-relaxed text-slate-300">
           <div className="rounded-md border border-white/10 bg-[#08111f]/80 p-6">
             <p>
-              The projects here cover respiratory audio classification, OpenCV image tooling, vision-based input systems, recommendation-product architecture, games, and web interfaces.
+              The projects here cover respiratory AI research, computer vision tooling, emergency-response systems, multiplayer game systems, and shipped web/AI products.
             </p>
             <p className="mt-4">
-              The through-line is practical: understand the data or system, build the core logic, then wrap it in an interface people can inspect, test, and use.
+              The through-line is practical: understand the data or system, build reliable core logic, and ship inspectable interfaces people can use.
             </p>
           </div>
           <CodeTerminal

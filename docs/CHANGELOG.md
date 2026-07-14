@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-07-14
+
+### Changed
+- Updated portfolio copy to target AI Engineer and SDE roles, removing explicit ECE references from public content.
+- Reframed projects-page metadata and intro copy to highlight applied AI, systems, and software engineering.
+- Updated home hero availability line, bio description, footer blurb, and scroll narrative credential text for consistent positioning.
+- Synced profile data and resume-highlighted project content from `Devansh Master Resume.pdf`, including updated experience, education, certifications, and a new Void Bot project entry.
+- Corrected timeline metadata and wording in shared portfolio data to reflect B.Tech (2022–2026), research presentation year (2025), and removed custom game-engine/tooling and uninspectable respiratory classifier references from hero/prose.
+- Reworked the homepage Background section to render Work and Education on parallel timeline lanes at overlapping years, and improved rail spacing for laptop layouts.
+- Updated certifications rendering to support link-aware cards in the timeline section.
+- Mapped and added Udemy certificate links for all seven certification items using the linked entries from Devansh Master Resume.
+- Added a dedicated task record for the timeline/certification alignment work.
+- Updated the shared navigation “Get in touch” button to open LinkedIn (`/in/dsangule`) in a new tab.
+
+### Added
+- Added `docs/tasks/positioning-for-ai-sde-content.md` to track this content update task.
+- Added `docs/tasks/resume-content-synchronization.md` to track resume-based content alignment.
+- Added `docs/tasks/remove-portfolio-false-claims.md` to track false-claim cleanup.
+- Added `docs/tasks/background-timeline-cert-links.md` to track timeline and certification link rendering updates.
+
 ## 2026-07-13
 
 ### Added
