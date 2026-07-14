@@ -2,7 +2,7 @@ import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import Reveal from "@/components/site/Reveal";
-import ProjectsExplorer from "@/components/projects/ProjectsExplorer";
+import ProjectsExplorer from "@/components/Projects/ProjectsExplorer";
 import { projects } from "@/data/projects";
 
 export const metadata = {
