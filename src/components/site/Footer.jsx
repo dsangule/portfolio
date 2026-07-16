@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { profileLinks } from "@/data/projects";
+import BrandMark from "@/components/site/BrandMark";
+import ProfileIcon from "@/components/site/ProfileIcon";
 
 const NAV = [
   { label: "Work", href: "/#work" },
@@ -15,9 +17,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-full border border-[var(--line-2)] font-mono text-[0.62rem] text-fg">
-                DS
-              </span>
+              <BrandMark className="h-6 w-6" />
               <span className="text-base font-medium tracking-tight text-fg">
                 Devansh Sangule
               </span>
@@ -60,8 +60,9 @@ export default function Footer() {
                       href={l.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
+                      className="group inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg"
                     >
+                      <ProfileIcon label={l.label} className="h-3.5 w-3.5 text-faint" />
                       {l.label}
                       <span className="text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                         ↗
@@ -76,7 +77,6 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[var(--line)] pt-6 text-xs text-faint sm:flex-row">
           <span>© {new Date().getFullYear()} Devansh Sangule</span>
-          <span className="font-mono">B.Tech, JNU · New Delhi</span>
         </div>
       </div>
 

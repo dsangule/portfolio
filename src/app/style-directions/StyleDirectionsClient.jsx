@@ -28,7 +28,7 @@ const directions = [
     accent: "#7dd3fc",
     second: "#d8f3dc",
     tags: ["Flask API", "search", "recommendations"],
-    proof: "ViDuo architecture connecting uploads, metadata search, and recommendation endpoints.",
+    proof: "Void Bot architecture connecting ingestion, retrieval, and grounded response workflows.",
   },
   {
     id: "03",

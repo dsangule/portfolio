@@ -15,7 +15,7 @@ export const profileLinks = [
 
 export const heroTerminalLines = [
   "open projects",
-  "load pixnity respiratory viduo robowars",
+  "load pixnity respiratory robowars",
   { text: "source, demos, and notes ready", output: true },
 ];
 
@@ -30,7 +30,7 @@ export const aboutTerminalLines = [
 export const skillTerminalLines = [
   "python opencv flask nextjs",
   "xgboost lightgbm hpss wavelets",
-  "firebase meilisearch cloudinary",
+  "firebase pinecone docker redis",
   { text: "stack grouped by shipped projects", output: true },
 ];
 
@@ -66,20 +66,19 @@ export const experiences = [
 
 export const education = [
   {
-    title: "Bachelor of Technology in Electronics and Communication Engineering",
+    title: "B.Tech in Electronics & Communication Engineering",
     org: "Jawaharlal Nehru University",
     meta: "2022 – 2026",
-    detail:
-      "Completed alongside internships and academic work; focused on applied systems, ML, and interactive engineering.",
-  },
-  {
-    title: "Research — Respiratory Signal Detection",
-    org: "Presented at ISoE-2025",
-    meta: "Presented in 2025",
-    detail:
-      "HPSS-based audio classification using 237 engineered features, XGBoost/LightGBM, SMOTE balancing, and Bayesian optimization. Reached 92.35% accuracy.",
   },
 ];
+
+export const researchPresentation = {
+  title: "Respiratory Signal Detection using HPSS & Gradient Boosting",
+  org: "International Symposium on Engineering (ISoE-2025)",
+  meta: "November 2025",
+  detail:
+    "Presented research on HPSS-based respiratory audio classification using 237 engineered features, XGBoost/LightGBM, Borderline SMOTE, and Bayesian optimization. Reached 92.35% accuracy.",
+};
 
 export const certifications = [
   {
@@ -247,7 +246,7 @@ export const projects = [
     lab: "map",
     shortCode: "FR",
     accent: "#fbbf24",
-    featured: false,
+    featured: true,
     year: "2024",
     status: "Hackathon prototype",
     role: "Full-stack web developer",
@@ -294,7 +293,7 @@ export const projects = [
     lab: "arena",
     shortCode: "RW",
     accent: "#fb7185",
-    featured: false,
+    featured: true,
     year: "2024",
     status: "Playable",
     role: "Unity multiplayer developer",
@@ -333,95 +332,6 @@ export const projects = [
       "weapon state follows each player",
       "sprint tuning changes match feel",
       "itch build proves the loop",
-    ],
-  },
-  {
-    slug: "viduo",
-    title: "ViDuo",
-    category: "Product",
-    lab: "media",
-    shortCode: "VD",
-    accent: "#c084fc",
-    featured: true,
-    year: "2025",
-    status: "In progress",
-    role: "Product and full-stack developer",
-    summary:
-      "A video-sharing product with upload, playback, metadata search, recommendations, responsive Next.js screens, and a Flask recommendation API plan.",
-    description:
-      "ViDuo explores the product shape of a video platform: upload, discovery, playback, search, and recommendations. The architecture pairs a Next.js/Tailwind frontend with Cloudinary video storage, Meilisearch metadata indexing, and a Python/Flask recommendation service path so the product and model layers stay separate.",
-    image: "",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Flask", "Cloudinary", "Meilisearch"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/dsangule/ViDuo",
-        type: "github",
-      },
-      {
-        label: "Live demo",
-        href: "https://viduo.vercel.app",
-        type: "web",
-      },
-    ],
-    highlights: [
-      "Designed the surface around home, upload, recommendation, navigation, and video-card flows.",
-      "Planned media delivery through Cloudinary and metadata retrieval through Meilisearch.",
-      "Separated the Next.js product layer from Flask-served recommendation logic.",
-    ],
-    terminalLines: [
-      "video.upload(to: cloudinary)",
-      "metadata.index(with: meilisearch)",
-      "recommendations.request(user_vector)",
-      { text: "watch feed assembled", output: true },
-    ],
-    terminalLoopLines: [
-      "uploads become playable media",
-      "metadata drives discovery",
-      "search keeps the catalog fast",
-      "recommendations shape the feed",
-    ],
-  },
-  {
-    slug: "noteker",
-    title: "Noteker",
-    category: "Product",
-    lab: "notes",
-    shortCode: "NK",
-    accent: "#38bdf8",
-    featured: false,
-    year: "2025",
-    status: "Cross-platform app",
-    role: "Product prototype builder",
-    summary:
-      "A note-taking product prototype around local-first writing, Markdown and LaTeX support, optional Drive sync, search, and habit-style engagement.",
-    description:
-      "Noteker explores what a personal knowledge app needs beyond a plain text editor: local-first storage, optional Google Drive backup, Markdown rendering, LaTeX math support, search, responsive layouts, and lightweight engagement mechanics.",
-    image: "",
-    stack: ["Google Drive API", "Markdown", "LaTeX", "Local-first Notes", "Search"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/dsangule/noteker",
-        type: "github",
-      },
-    ],
-    highlights: [
-      "Focused on the core note loop: write, format, search, and recover notes.",
-      "Explored Markdown and LaTeX support for technical writing.",
-      "Kept sync optional so the product can still work as a local-first tool.",
-    ],
-    terminalLines: [
-      "note.create(markdown: true)",
-      "render math blocks with latex",
-      "drive.sync(optional: true)",
-      { text: "local notebook searchable", output: true },
-    ],
-    terminalLoopLines: [
-      "markdown keeps notes portable",
-      "latex handles technical writing",
-      "sync stays optional by design",
-      "search brings old ideas back",
     ],
   },
   {
@@ -478,7 +388,7 @@ export const projects = [
     lab: "radio",
     shortCode: "LT",
     accent: "#60a5fa",
-    featured: true,
+    featured: false,
     year: "2025",
     status: "Course project",
     role: "Signal-processing contributor",
@@ -521,7 +431,7 @@ export const projects = [
     lab: "access",
     shortCode: "EM",
     accent: "#f472b6",
-    featured: true,
+    featured: false,
     year: "2024",
     status: "Prototype",
     role: "Computer-vision developer",
@@ -563,7 +473,7 @@ export const projects = [
     lab: "gesture",
     shortCode: "GM",
     accent: "#facc15",
-    featured: true,
+    featured: false,
     year: "2024",
     status: "Prototype",
     role: "Computer-vision developer",
@@ -646,90 +556,6 @@ export const projects = [
     ],
   },
   {
-    slug: "cybug",
-    title: "CyBug",
-    category: "Systems",
-    lab: "debug",
-    shortCode: "CB",
-    accent: "#fb923c",
-    featured: false,
-    year: "2024",
-    status: "Systems exercise",
-    role: "C/C++ systems learner",
-    summary:
-      "A lower-level C++ project focused on build setup, debugging practice, generated binaries, and moving outside web-framework abstractions.",
-    description:
-      "CyBug adds a lower-level systems thread to the portfolio through C/C++ build and debugging practice. It shows comfort moving outside web frameworks and game engines into setup scripts, generated binaries, Make/Premake flow, and build-system details.",
-    image: "",
-    stack: ["C++", "Premake", "Make", "Debugging"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/dsangule/CyBug",
-        type: "github",
-      },
-    ],
-    highlights: [
-      "Practiced project setup below the normal web-app toolchain.",
-      "Worked with setup scripts, generated binaries, and build-system output.",
-      "Adds systems depth alongside product, ML, and game projects.",
-    ],
-    terminalLines: [
-      "premake generate build files",
-      "make debug target",
-      "inspect binary output",
-      { text: "systems exercise compiled", output: true },
-    ],
-    terminalLoopLines: [
-      "build files expose the toolchain",
-      "debug targets keep errors visible",
-      "binaries make setup concrete",
-      "systems practice leaves web comfort",
-    ],
-  },
-  {
-    slug: "devnity",
-    title: "DevNity",
-    category: "Systems",
-    lab: "systems",
-    shortCode: "DN",
-    accent: "#22d3ee",
-    featured: false,
-    year: "2025",
-    status: "Systems prototype",
-    role: "Systems developer",
-    summary:
-      "A C++/OpenGL systems prototype exploring rendering loops, ECS architecture, input, and scene management.",
-    description:
-      "DevNity adds a systems-focused exploration to the portfolio. It covers OpenGL rendering, entity-component architecture, input handling, scene management, and resource flow design in a lightweight C++ sandbox.",
-    image: "",
-    stack: ["C", "C++", "OpenGL", "ECS", "Real-time graphics"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/dsangule/DevNity",
-        type: "github",
-      },
-    ],
-    highlights: [
-      "Explores core systems work: rendering loops, ECS, input, and scene management.",
-      "Built as an exploratory sandbox for C++ and OpenGL learning.",
-      "Focuses on practical systems thinking without claiming a full production game engine.",
-    ],
-    terminalLines: [
-      "systems.init(opengl_context)",
-      "ecs.register(transform, sprite)",
-      "scene.update(input, physics)",
-      { text: "systems frame rendered", output: true },
-    ],
-    terminalLoopLines: [
-      "opengl context owns the frame",
-      "ecs keeps systems composable",
-      "scene updates drive the loop",
-      "system components stay inspectable",
-    ],
-  },
-  {
     slug: "helicoptarrr",
     title: "Helicoptarrr",
     category: "Games",
@@ -777,55 +603,13 @@ export const projects = [
     ],
   },
   {
-    slug: "brackeys-2025-game-jam",
-    title: "Brackeys 2025 Game Jam",
-    category: "Games",
-    lab: "jam",
-    shortCode: "B25",
-    accent: "#a78bfa",
-    featured: false,
-    year: "2025",
-    status: "Game jam repo",
-    role: "Godot developer",
-    summary:
-      "A Godot/GDScript game-jam repository showing fast scope decisions, scene scripting, and continued game-development practice into 2025.",
-    description:
-      "This Godot/GDScript game-jam repository shows continued practice with rapid scope decisions, scene structure, gameplay scripting, and deadline-driven iteration into 2025.",
-    image: "",
-    stack: ["Godot", "GDScript", "Game Jam"],
-    links: [
-      {
-        label: "Source",
-        href: "https://github.com/dsangule/brackeys-25-game-jam",
-        type: "github",
-      },
-    ],
-    highlights: [
-      "Practiced Godot scene structure and GDScript under jam constraints.",
-      "Extended the game-jam timeline into 2025.",
-      "Keeps game-development momentum visible beyond one-off playable builds.",
-    ],
-    terminalLines: [
-      "godot.scene.build(jam_scope)",
-      "script player loop in gdscript",
-      "trim features before deadline",
-      { text: "jam build packaged", output: true },
-    ],
-    terminalLoopLines: [
-      "scope stays honest under time",
-      "gdscript carries the prototype",
-      "scene structure keeps pace",
-      "deadline shapes the feature set",
-    ],
-  },
-  {
     slug: "veil-of-the-ancients",
     title: "Veil of the Ancients",
     category: "Games",
     lab: "ritual",
     shortCode: "VA",
     accent: "#84cc16",
-    featured: false,
+    featured: true,
     year: "2024",
     status: "Game jam",
     role: "Game developer",
@@ -867,7 +651,7 @@ export const projects = [
     lab: "models",
     shortCode: "PD",
     accent: "#86efac",
-    featured: false,
+    featured: true,
     year: "2024",
     status: "Built",
     role: "ML researcher",
@@ -947,7 +731,7 @@ export const featuredProjects = projects.filter((project) =>
 const homeProjectSlugs = [
   "pixnity",
   "respiratory-signal-detection",
-  "viduo",
+  "first-responders-alliance",
   "robowars",
 ];
 

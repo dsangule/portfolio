@@ -10,11 +10,13 @@ import Reveal from "@/components/site/Reveal";
 import Magnetic from "@/components/site/Magnetic";
 import ScrollProgress from "@/components/site/ScrollProgress";
 import ProjectVisual from "@/components/site/ProjectVisual";
+import ProfileIcon from "@/components/site/ProfileIcon";
 
 import {
   homeProjects,
   experiences,
   education,
+  researchPresentation,
   certifications,
   profileLinks,
   projects,
@@ -63,12 +65,12 @@ function ChapterRail() {
                 <span
                   className={`h-px transition-all duration-500 ease-out-expo ${
                     on
-                      ? "w-6 bg-[var(--accent)] 2xl:w-8"
-                      : "w-3 bg-[var(--line-2)] group-hover:w-4 xl:w-3 2xl:w-4"
+                      ? "w-7 bg-[var(--accent)] 2xl:w-9"
+                      : "w-4 bg-[var(--line-2)] group-hover:w-5 xl:w-4 2xl:w-5"
                   }`}
                 />
                 <span
-                  className={`font-mono text-[0.62rem] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                    className={`font-mono text-[0.68rem] uppercase tracking-[0.18em] transition-colors duration-300 ${
                     on ? "text-fg" : "text-faint group-hover:text-muted"
                   }`}
                 >
@@ -121,7 +123,7 @@ function Hero() {
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] [animation:pulse-soft_2.4s_ease-in-out_infinite]" />
             </span>
-            <span className="font-mono text-[0.66rem] uppercase tracking-[0.3em]">
+            <span className="font-mono text-[0.72rem] uppercase tracking-[0.3em]">
               Available for AI Engineer and SDE opportunities
             </span>
           </motion.div>
@@ -215,7 +217,7 @@ function Hero() {
 /* ───────────────────────── Ethos (pinned word reveal) ───────────────────────── */
 
 const ETHOS =
-  "I prototype fast, measure honestly, and ship work you can open, run, and inspect — from a desktop CV workflow to a networked FPS to a deployed response system.";
+  "I prototype quickly, measure what matters, and turn ideas into software people can open, use, and inspect — across applied ML, web products, and games.";
 
 function EthosWord({ word, progress, range }) {
   const opacity = useTransform(progress, range, [0.14, 1]);
@@ -230,12 +232,14 @@ function Ethos() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start 0.85", "end 0.55"],
+    offset: ["start start", "end end"],
   });
   const words = ETHOS.split(" ");
+  const highlightStart = 0.22;
+  const highlightSpan = 0.56;
 
   return (
-    <section id="ethos" ref={ref} className="relative h-[170vh]">
+    <section id="ethos" ref={ref} className="relative h-[210vh]">
       <div className="sticky top-0 flex h-screen items-center">
         <div className="mx-auto w-full max-w-5xl px-6">
           <p className="mb-10 font-mono text-[0.66rem] uppercase tracking-[0.3em] text-faint">
@@ -243,8 +247,8 @@ function Ethos() {
           </p>
           <p className="font-serif text-[8.5vw] font-light leading-[1.15] tracking-tight text-fg sm:text-[3.6rem] sm:leading-[1.25]">
             {words.map((w, i) => {
-              const start = i / words.length;
-              const end = start + 1 / words.length;
+              const start = highlightStart + (i / words.length) * highlightSpan;
+              const end = start + highlightSpan / words.length + 0.04;
               return (
                 <EthosWord
                   key={i}
@@ -263,10 +267,10 @@ function Ethos() {
 
 /* ───────────────────────── Selected work (pinned horizontal) ───────────────────────── */
 
-function WorkPanel({ project, index, total }) {
+function WorkPanel({ project, index, panelHeight }) {
   return (
-    <article className="flex h-screen w-screen shrink-0 items-center">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 px-6 lg:grid-cols-2 lg:gap-16">
+    <article style={{ height: `${panelHeight}vh` }} className="flex w-screen shrink-0 items-center">
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-7 px-6 2xl:w-[84vw] 2xl:max-w-[1400px] 2xl:gap-[clamp(2rem,4vw,6rem)] lg:grid-cols-2 lg:gap-14">
         <div className="order-2 lg:order-1">
           <div className="flex items-center gap-4 text-muted">
             <span className="font-serif text-2xl font-light tnum text-fg/40">
@@ -277,10 +281,13 @@ function WorkPanel({ project, index, total }) {
               {project.category}
             </span>
           </div>
-          <h3 className="mt-5 font-serif text-4xl font-light leading-[0.98] tracking-tight text-fg sm:text-6xl">
+          <h3
+            className="mt-5 font-serif font-light leading-[0.98] tracking-tight text-fg"
+            style={{ fontSize: "clamp(1.75rem, 3vw, 4.5rem)" }}
+          >
             {project.title}
           </h3>
-          <p className="mt-5 max-w-md text-[0.98rem] leading-relaxed text-muted">
+          <p className="mt-4 max-w-[clamp(18rem,30vw,31rem)] text-[clamp(0.9rem,1vw,1.08rem)] leading-relaxed text-muted">
             {project.summary}
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -314,7 +321,7 @@ function WorkPanel({ project, index, total }) {
           </div>
         </div>
 
-        <div className="group order-1 lg:order-2">
+        <div className="group order-1 lg:order-2 lg:w-[min(100%,30rem)] lg:justify-self-end 2xl:w-[min(100%,38rem)]">
           <div className="hairline overflow-hidden rounded-2xl">
             <ProjectVisual
               project={project}
@@ -329,41 +336,141 @@ function WorkPanel({ project, index, total }) {
   );
 }
 
+function WorkIndexPanel({ index, panelHeight }) {
+  return (
+    <article style={{ height: `${panelHeight}vh` }} className="flex w-screen shrink-0 items-center">
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-7 px-6 2xl:w-[84vw] 2xl:max-w-[1400px] 2xl:gap-[clamp(2rem,4vw,6rem)] lg:grid-cols-2 lg:gap-14">
+        <div className="order-2 lg:order-1">
+          <div className="flex items-center gap-4 text-muted">
+            <span className="font-serif text-2xl font-light tnum text-fg/40">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="h-px w-8 bg-[var(--line-2)]" />
+            <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em]">
+              Work index
+            </span>
+          </div>
+          <h3
+            className="mt-5 font-serif font-light leading-[0.98] tracking-tight text-fg"
+            style={{ fontSize: "clamp(1.75rem, 3vw, 4.5rem)" }}
+          >
+            All works
+          </h3>
+          <p className="mt-4 max-w-[clamp(18rem,30vw,31rem)] text-[clamp(0.9rem,1vw,1.08rem)] leading-relaxed text-muted">
+            Browse the complete project index, including applied ML, computer
+            vision, product engineering, systems, and games.
+          </p>
+          <div className="mt-8">
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-fg"
+            >
+              <span className="link-underline pb-0.5">Open all projects</span>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </div>
+
+        <Link
+          href="/projects"
+          className="group order-1 hairline overflow-hidden rounded-2xl bg-[var(--bg-2)] transition-colors duration-300 hover:border-[var(--line-2)] lg:order-2 lg:w-[min(100%,30rem)] lg:justify-self-end 2xl:w-[min(100%,38rem)]"
+        >
+          <div className="flex aspect-[4/3] flex-col p-6 sm:p-8">
+            <div className="flex items-center justify-between font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">
+              <span>{projects.length} projects</span>
+              <span className="text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </div>
+            <div aria-hidden="true" className="mt-8 min-h-0 flex-1 sm:mt-12">
+              <svg viewBox="0 0 560 220" className="h-full w-full" fill="none">
+                <path d="M24 54H536M24 110H536M24 166H536" stroke="var(--line)" strokeWidth="1" />
+                <path
+                  d="M40 54L124 166L208 54L292 166L376 54L460 166L520 110"
+                  stroke="var(--accent)"
+                  strokeOpacity="0.65"
+                  strokeWidth="1.5"
+                  strokeLinejoin="miter"
+                />
+                {projects.map((project, projectIndex) => {
+                  const column = projectIndex % 7;
+                  const row = projectIndex < 7 ? 0 : 1;
+                  const x = 40 + column * 80;
+                  const y = row === 0 ? 54 : 166;
+                  return (
+                    <rect
+                      key={project.slug}
+                      x={x - 4}
+                      y={y - 4}
+                      width="8"
+                      height="8"
+                      fill={projectIndex === 0 ? "var(--accent)" : "var(--bg-2)"}
+                      stroke={projectIndex === 0 ? "var(--accent)" : "var(--line-2)"}
+                      strokeWidth="1.5"
+                    />
+                  );
+                })}
+              </svg>
+            </div>
+            <span className="mt-8 border-t border-[var(--line)] pt-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint transition-colors group-hover:text-muted">
+              Complete project index ↗
+            </span>
+          </div>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 function SelectedWork() {
   const ref = useRef(null);
+  const [panelHeight, setPanelHeight] = useState(82);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   });
-  const n = homeProjects.length;
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", `-${((n - 1) / n) * 100}%`]);
+  const n = homeProjects.length + 1;
+  const tailHold = 0.6;
+  const travelEnd = n / (n + tailHold);
+  const finalX = `-${((n - 1) / n) * 100}%`;
+  const x = useTransform(scrollYProgress, [0, travelEnd, 1], ["0%", finalX, finalX]);
+  const trackProgress = useTransform(scrollYProgress, [0, travelEnd, 1], [0, 1, 1]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const syncPanelHeight = () => setPanelHeight(media.matches ? 72 : 82);
+    syncPanelHeight();
+    media.addEventListener("change", syncPanelHeight);
+    return () => media.removeEventListener("change", syncPanelHeight);
+  }, []);
 
   return (
-    <section id="work" ref={ref} style={{ height: `${n * 100}vh` }} className="relative">
+    <section id="work" ref={ref} style={{ height: `${(n + tailHold) * panelHeight}vh` }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden">
         {/* header overlay */}
-        <div className="pointer-events-none absolute left-0 right-0 top-0 z-10 mx-auto flex max-w-6xl items-center justify-between px-6 pt-28">
-          <p className="font-mono text-[0.66rem] uppercase tracking-[0.3em] text-faint">
-            <span className="text-[var(--accent)]">03</span> — Selected work
-          </p>
-          <Link
-            href="/projects"
-            className="pointer-events-auto font-mono text-[0.66rem] uppercase tracking-[0.2em] text-muted transition-colors hover:text-fg"
-          >
-            All {projects.length} →
-          </Link>
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-10">
+          <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-28">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.3em] text-faint">
+              <span className="text-[var(--accent)]">03</span> — Selected work
+            </p>
+            <Link
+              href="/projects"
+              className="pointer-events-auto font-mono text-[0.66rem] uppercase tracking-[0.2em] text-muted transition-colors hover:text-fg"
+            >
+              All {projects.length} →
+            </Link>
+          </div>
         </div>
 
-        <motion.div style={{ x }} className="flex h-full">
+        <motion.div style={{ x }} className="flex h-full w-max items-center">
           {homeProjects.map((p, i) => (
-            <WorkPanel key={p.slug} project={p} index={i} total={n} />
+            <WorkPanel key={p.slug} project={p} index={i} panelHeight={panelHeight} />
           ))}
+          <WorkIndexPanel index={homeProjects.length} panelHeight={panelHeight} />
         </motion.div>
 
         {/* horizontal progress */}
         <div className="absolute bottom-10 left-1/2 h-px w-40 -translate-x-1/2 overflow-hidden bg-[var(--line)]">
           <motion.div
-            style={{ scaleX: scrollYProgress }}
+            style={{ scaleX: trackProgress }}
             className="h-full w-full origin-left bg-[var(--accent)]"
           />
         </div>
@@ -377,23 +484,23 @@ function SelectedWork() {
 const CAPABILITIES = [
   {
     title: "Applied ML & signal processing",
-    blurb: "Feature engineering, gradient boosting, and Bayesian tuning on real signal data — HPSS branches, 237 features, balanced classes.",
-    tags: ["Python", "XGBoost", "LightGBM", "HPSS", "Wavelets", "PyTorch"],
+    blurb: "Builds model pipelines around real signals and multimodal data, from feature extraction and balancing to retrieval and evaluation.",
+    tags: ["Python", "LLMs", "Multimodal RAG", "Vector Search", "HPSS", "Scikit-Learn"],
   },
   {
     title: "Computer vision",
     blurb: "Turning camera frames and pixels into interactive, usable tools — editors, gaze and gesture control, classification.",
-    tags: ["OpenCV", "PyQt6", "NumPy", "ViT", "EfficientNet"],
+    tags: ["OpenCV", "TensorFlow", "NumPy", "Pandas", "Transfer Learning"],
   },
   {
-    title: "Web & product engineering",
-    blurb: "Full-stack products from upload to search to recommendation, with clean separation of model and product layers.",
-    tags: ["Next.js", "React", "TypeScript", "Flask", "Firebase", "Meilisearch"],
+    title: "Full-stack & automation",
+    blurb: "Turns product requirements into responsive interfaces, API workflows, and automation surfaces that are practical to operate.",
+    tags: ["Next.js", "React", "Node.js", "n8n", "REST APIs", "Firebase"],
   },
   {
     title: "Systems & game development",
-    blurb: "Below the framework line — rendering loops, ECS, multiplayer networking, and shipped game builds.",
-    tags: ["C / C++", "OpenGL", "Unity", "Photon", "Godot", "Go", "Redis"],
+    blurb: "Works below the framework line across rendering loops, multiplayer networking, reusable game systems, and public playable builds.",
+    tags: ["C / C++", "C#", "Unity", "Photon PUN", "Godot", "GDScript"],
   },
 ];
 
@@ -406,10 +513,14 @@ function Capabilities() {
             <span className="text-[var(--accent)]">04</span> — Capabilities
           </p>
           <h2 className="font-serif text-4xl font-light leading-tight tracking-tight text-fg sm:text-5xl">
-            One toolkit,
+            Capabilities built
             <br />
-            <span className="italic text-muted">five problem spaces.</span>
+            <span className="italic text-muted">around real work.</span>
           </h2>
+          <p className="mt-6 max-w-sm text-base leading-relaxed text-muted">
+            A resume-backed toolkit for turning data, models, interfaces, and
+            production systems into usable software.
+          </p>
         </div>
 
         <div>
@@ -453,8 +564,28 @@ function Capabilities() {
 /* ───────────────────────── Background (drawing timeline) ───────────────────────── */
 
 function TimelineRow({ item, align = "mobile" }) {
+  const [expanded, setExpanded] = useState(false);
+  const [hasMore, setHasMore] = useState(false);
+  const measureRef = useRef(null);
   const showMarker = align === "mobile";
   const isWork = align === "work";
+
+  useEffect(() => {
+    const node = measureRef.current;
+    if (!node) return undefined;
+
+    const measureOverflow = () => {
+      const lineHeight = Number.parseFloat(window.getComputedStyle(node).lineHeight) || 22;
+      setHasMore(node.scrollHeight > lineHeight * 3 + 2);
+    };
+
+    measureOverflow();
+    if (typeof ResizeObserver === "undefined") return undefined;
+
+    const observer = new ResizeObserver(measureOverflow);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [item.detail]);
 
   return (
     <Reveal
@@ -473,35 +604,34 @@ function TimelineRow({ item, align = "mobile" }) {
       >
         {item.meta}
       </p>
-      <div>
+      <div className="relative">
         <h4 className="text-lg font-medium tracking-tight text-fg">{item.title}</h4>
         <p className="text-sm font-medium text-muted">{item.org}</p>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">{item.detail}</p>
+        <p
+          ref={measureRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 -z-10 w-full max-w-xl invisible text-sm leading-relaxed"
+        >
+          {item.detail}
+        </p>
+        <p
+          className={`mt-2 max-w-xl text-sm leading-relaxed text-muted ${
+            !expanded && hasMore ? "line-clamp-3" : ""
+          }`}
+        >
+          {item.detail}
+        </p>
+        {hasMore && (
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-faint transition-colors hover:text-fg"
+          >
+            {expanded ? "Show less" : "Read more"}
+          </button>
+        )}
       </div>
     </Reveal>
-  );
-}
-
-function TimelineYearGroup({ year, workEntries, educationEntries }) {
-  return (
-    <div className="grid gap-6 pb-12 pt-2 sm:grid-cols-[1fr_auto_1fr] sm:gap-8">
-      <div className="space-y-8">
-        {workEntries.map((item) => (
-          <TimelineRow key={`${item.title}-${item.org}`} item={item} align="work" />
-        ))}
-      </div>
-
-      <div className="relative flex h-full flex-col items-center pt-1">
-        <span className="h-2.5 w-2.5 rounded-full border border-[var(--accent)] bg-[var(--bg)]" />
-        <span className="mt-2 font-mono text-[0.55rem] uppercase tracking-[0.18em] text-faint">{year}</span>
-      </div>
-
-      <div className="space-y-8">
-        {educationEntries.map((item) => (
-          <TimelineRow key={`${item.title}-${item.org}`} item={item} align="education" />
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -513,39 +643,6 @@ function BackgroundSection() {
   });
   const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 28 });
 
-  const parseYears = (text) => {
-    const years = text.match(/\d{4}/g) || [];
-    if (years.length === 1) return { start: Number(years[0]), end: Number(years[0]) };
-    if (years.length >= 2) return { start: Number(years[0]), end: Number(years[1]) };
-    return { start: 0, end: 0 };
-  };
-
-  const timelineEntries = [
-    ...experiences.map((item) => ({ ...item, kind: "work", ...parseYears(item.meta) })),
-    ...education.map((item) => ({ ...item, kind: "education", ...parseYears(item.meta) })),
-  ]
-    .sort((a, b) => {
-      if (b.end !== a.end) return b.end - a.end;
-      if (b.start !== a.start) return b.start - a.start;
-      return a.kind === "work" ? -1 : 1;
-    });
-
-  const groupedByYear = timelineEntries.reduce((acc, item) => {
-    const group = acc.get(item.end) || { year: item.end, workEntries: [], educationEntries: [] };
-    if (item.kind === "work") group.workEntries.push(item);
-    else group.educationEntries.push(item);
-    acc.set(item.end, group);
-    return acc;
-  }, new Map());
-
-  const timelineGroups = [...groupedByYear.values()]
-    .map((group) => ({
-      ...group,
-      workEntries: group.workEntries.sort((a, b) => b.start - a.start),
-      educationEntries: group.educationEntries.sort((a, b) => b.start - a.start),
-    }))
-    .sort((a, b) => b.year - a.year);
-
   return (
     <section id="background" className="scroll-mt-24 py-28 sm:py-36">
       <div className="mx-auto max-w-6xl px-6">
@@ -553,42 +650,72 @@ function BackgroundSection() {
           <span className="text-[var(--accent)]">05</span> — Background
         </p>
         <h2 className="mb-16 font-serif text-4xl font-light tracking-tight text-fg sm:text-5xl">
-          Experience &amp; education
+          Experience, education &amp; research
         </h2>
 
         <div ref={ref} className="relative">
-          <div className="absolute bottom-0 left-[12px] top-2 hidden w-px bg-[var(--line)] sm:left-1/2 sm:block sm:-translate-x-1/2" />
-          <div className="absolute bottom-0 left-[12px] top-2 h-full w-px bg-[var(--line)] sm:hidden" />
+          <div className="absolute bottom-0 left-[12px] top-2 w-px bg-[var(--line)]" />
           <motion.div
             style={{ scaleY }}
-            className="absolute bottom-0 left-[12px] top-2 w-px origin-top bg-[var(--accent)]/60 sm:hidden"
+            className="absolute bottom-0 left-[12px] top-2 w-px origin-top bg-[var(--accent)]/60"
           />
-          <motion.div
-            style={{ scaleY }}
-            className="absolute bottom-0 left-1/2 top-2 hidden w-px origin-top -translate-x-1/2 bg-[var(--accent)]/60 sm:block"
-          />
-          <div className="block sm:hidden">
-            {timelineEntries.map((item, i) => (
-              <TimelineRow key={`${item.title}-${item.org}-${i}`} item={item} />
-            ))}
-          </div>
-          <div className="hidden sm:block">
-            {timelineGroups.map((group) => (
-              <TimelineYearGroup
-                key={group.year}
-                year={group.year}
-                workEntries={group.workEntries}
-                educationEntries={group.educationEntries}
-              />
+          <div>
+            <p className="mb-8 pl-10 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">
+              Experience timeline
+            </p>
+            {experiences.map((item) => (
+              <TimelineRow key={`${item.title}-${item.org}`} item={item} />
             ))}
           </div>
         </div>
 
-        <Reveal y={20} className="mt-10">
-          <p className="mb-4 font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">
+        <div className="mt-20 max-w-5xl">
+          {education.map((item) => (
+            <Reveal key={item.title} y={20} className="border-t border-[var(--line)] pt-7">
+              <div className="grid gap-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-10">
+                <div>
+                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[var(--accent)]">
+                    Education
+                  </p>
+                  <p className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-faint">
+                    {item.meta}
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-xl font-medium tracking-tight text-fg">{item.title}</h3>
+                  <p className="mt-1 text-sm font-medium text-muted">{item.org}</p>
+                  {item.detail && (
+                    <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{item.detail}</p>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+
+          <Reveal y={20} delay={0.08} className="mt-12 border-t border-[var(--line)] pt-7">
+            <div className="grid gap-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-10">
+              <div>
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-[var(--accent)]">
+                  Research presentation
+                </p>
+                <p className="mt-3 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-faint">
+                  {researchPresentation.meta}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-xl font-medium tracking-tight text-fg">{researchPresentation.title}</h3>
+                <p className="mt-1 text-sm font-medium text-muted">{researchPresentation.org}</p>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{researchPresentation.detail}</p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal y={20} className="mt-16 max-w-5xl border-t border-[var(--line)] pt-7">
+          <p className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">
             Courses &amp; certifications
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="mt-5 grid gap-x-10 md:grid-cols-2">
             {certifications.map((c) => (
               c.link ? (
                 <a
@@ -596,21 +723,22 @@ function BackgroundSection() {
                   href={c.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="group rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs text-muted transition-colors hover:border-[var(--accent)] hover:text-fg"
+                  className="group flex items-start justify-between gap-5 border-b border-[var(--line)] py-4 text-sm text-muted transition-colors hover:text-fg"
                 >
-                  {c.title}
-                  <span className="ml-2 inline-flex items-center gap-1 font-mono text-faint">
-                    {c.year}
-                    <span className="transition-transform duration-300 group-hover:translate-x-0.5">↗</span>
+                  <span className="max-w-md leading-relaxed">{c.title}</span>
+                  <span className="shrink-0 pt-0.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-faint">
+                    {c.year} ↗
                   </span>
                 </a>
               ) : (
                 <span
                   key={c.title}
-                  className="rounded-full border border-[var(--line)] px-3.5 py-1.5 text-xs text-muted opacity-80"
+                  className="flex items-start justify-between gap-5 border-b border-[var(--line)] py-4 text-sm text-muted opacity-80"
                 >
-                  {c.title}
-                  <span className="ml-2 font-mono text-faint">{c.year}</span>
+                  <span className="max-w-md leading-relaxed">{c.title}</span>
+                  <span className="shrink-0 pt-0.5 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-faint">
+                    {c.year}
+                  </span>
                 </span>
               )
             ))}
@@ -662,6 +790,7 @@ function Contact() {
               rel="noreferrer"
               className="group inline-flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted transition-colors hover:text-fg"
             >
+              <ProfileIcon label={l.label} className="h-3.5 w-3.5 text-faint" />
               {l.label}
               <span className="text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                 ↗

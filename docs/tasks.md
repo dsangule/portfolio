@@ -5,9 +5,11 @@
 | Task | Status | Notes |
 | --- | --- | --- |
 | [Workspace Documentation Alignment](tasks/workspace-documentation-alignment.md) | Completed | Documentation scaffold created, graphify setup completed, production build passed, and lint setup gap documented. |
+| [Portfolio Refinement Task Consolidation](tasks/portfolio-refinement-consolidation.md) | Completed | Consolidated 13 untracked homepage, Selected Works, Background, Ethos, Experience, and DS-mark task records into one canonical history with preserved verification notes. |
 
 ## Completed
 
+- [Repository Task Status](tasks/repository-task-status.md) completed on 2026-07-15; no explicitly pending tracked tasks found.
 - [Gitignore Bloat Management](tasks/gitignore-bloat-management.md) completed on 2026-07-13.
 - [Graphify Output Ignore](tasks/graphify-output-ignore.md) completed on 2026-07-13.
 - [AI Engineer and SDE Content Positioning](tasks/positioning-for-ai-sde-content.md) completed on 2026-07-14.

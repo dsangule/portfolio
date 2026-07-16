@@ -1,5 +1,70 @@
 # Changelog
 
+## 2026-07-16
+
+### Changed
+- Consolidated the 13 untracked homepage, Selected Works, Background, Ethos, Experience, and DS-mark task records into `docs/tasks/portfolio-refinement-consolidation.md`, then updated task tracking and related references to use the canonical record.
+
+## 2026-07-15
+
+### Changed
+- Fixed the Selected Works track width so all requested project panels and the end card remain in the horizontal sequence.
+- Restyled Education and the November 2025 research presentation as rounded, site-consistent panels.
+- Restored explicit game-development coverage in Capabilities with Unity, Photon PUN, Godot, GDScript, C#, and C/C++.
+- Refined the DS brand mark with a sharper serif treatment and consistent foreground opacity.
+- Removed the Turbopack flag from the development script after diagnosing a route-runtime binding mismatch affecting `/projects`.
+- Removed Plant Disease Classification and Veil of the Ancients from Selected Works while keeping them on the full Projects index.
+- Simplified the Selected Works end card so it links to the project index without listing every work on the homepage.
+- Replaced the Background education/research cards with flat divider-based presentation rows.
+- Rebuilt the DS mark as a straight-segment angular SVG and made Selected Works sizing responsive to viewport dimensions.
+- Restored the earlier compact Selected Works scale for the current viewport, reduced mobile panel height/type, and limited larger scaling to wide screens.
+- Added hold zones around Ethos highlighting so the word reveal has a stable lead-in and tail before the section releases.
+- Added `Read more`/`Show less` controls to the Experience timeline details and simplified the Education degree copy.
+- Rebuilt the DS mark with separated angular D/S stroke paths containing no curves.
+- Replaced character-count Experience truncation with a three-line CSS clamp so collapsed details end at natural word boundaries.
+- Made Experience read-more controls depend on measured three-line overflow instead of a character threshold.
+- Reduced Selected Works scale and panel pacing, replaced the large ALL card label with a project-index grid, and clarified the Ethos copy.
+- Rebuilt the DS mark as a compact 1:1 angular symbol and reflowed Background education, research, and certification content into spacious divider rows.
+- Added acute vertices to the DS mark, shortened Ethos to a three-beat statement, and aligned the Selected Works header with the shared homepage content rail.
+- Restored Ethos's original prototype/measure/ship message in clearer language, centered the Selected Works track and header, and reshaped the DS mark into a triangular D with a lightning-like S.
+- Corrected Ethos to remove the inaccurate implication that a research tool had been shipped.
+- Replaced the ambiguous DS mark with a strict three-vertex triangular D and four-turn lightning-style S in the 1:1 SVG viewBox.
+- Added a short final hold to Selected Works, spread the All Works project graphic across its card, and simplified the S to four connected straight-line points.
+- Doubled the Selected Works final hold, replaced the All Works tile graphic with a full-card SVG project map, and reoriented the four-point S to read more clearly as S.
+- Inspected the rendered DS mark and replaced the 2-like S with a clearer straight-line serpentine S using four sharp internal bends.
+- Added temporary `/test` direction board with 50 DS variants using the fixed triangular D and four-point straight-line S polylines.
+- Applied DS direction 38 to the shared brand mark and favicon, then removed the temporary `/test` exploration route.
+- Implemented the Future Portfolio TODO pass across the active homepage, project catalog, metadata, shared brand mark, social links, and footer.
+- Replaced the default favicon with a custom SVG identity mark and simplified the root page title to `Devansh Sangule Portfolio`.
+- Updated Selected Works to the six requested projects, tightened its large-screen scroll pacing, and added a linked all-works end card.
+- Removed ViDuo, Noteker, CyBug, DevNity, and Brackeys 2025 Game Jam from the active project catalog.
+- Separated Experience timeline entries from Education and the November 2025 respiratory-signal research presentation.
+- Reworked Capabilities around resume-backed skill groups, removed Meilisearch from displayed skills, added profile icons, and removed New Delhi from the footer.
+- Restored the previous vertical, divider-based Capabilities formatting at follow-up request while preserving the updated copy and skill tags.
+
+### Added
+- Added `src/app/icon.svg`, `src/components/site/BrandMark.jsx`, and `src/components/site/ProfileIcon.jsx` for the refreshed site identity and social links.
+
+### Verification
+- Ran `git diff --check`, `npm run lint`, and `npm run build` successfully.
+- Confirmed removed projects, Meilisearch, the old capabilities heading, and the New Delhi footer text are absent from active source.
+- Ran `/Users/aetheclipse/.local/bin/graphify update .` successfully.
+- Confirmed the updated homepage and `/projects` output in generated production HTML, including all six Selected Works projects, the all-works end card, the new background panels, game-development capability coverage, and consistent DS mark opacity.
+- The in-app browser and local server binding were unavailable in this environment; interactive browser inspection was documented as unavailable.
+- Confirmed generated homepage content excludes the removed Selected Works projects and the homepage project list, while the `/projects` route prerenders all 14 projects.
+- Confirmed generated homepage content includes the expandable Experience control and corrected B.Tech copy; angular DS path checks passed.
+- Verified the Experience truncation change with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the homepage refinement with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the DS, Ethos, and Selected Works header refinement with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the Ethos, Selected Works centering, and DS mark refinement with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the Ethos accuracy correction with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the DS geometry correction with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the Selected Works tail hold, All Works card, and DS S simplification with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the Selected Works card and S refinement with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified the rendered S correction with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified `/test` generation with `git diff --check`, `npm run lint`, and `npm run build`.
+- Verified option 38, favicon replacement, and `/test` removal with `git diff --check`, `npm run lint`, and `npm run build`.
+
 ## 2026-07-14
 
 ### Changed
@@ -355,3 +420,12 @@
 
 ### Removed
 - Removed `.DS_Store` files from source and public folders because the repository already ignores them and they add no project value.
+## 2026-07-15
+
+### Added
+- Added `docs/tasks/repository-task-status.md` to document the repository task-status review.
+- Added `docs/tasks/portfolio-refinement-consolidation.md` to preserve the deferred TODO and subsequent portfolio refinement history in one canonical task record.
+
+### Changed
+- Updated `docs/tasks.md` with the completed repository task-status review.
+- Added a Future TODO / Backlog section to `docs/tasks.md`.

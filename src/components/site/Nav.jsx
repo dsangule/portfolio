@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import BrandMark from "@/components/site/BrandMark";
 
 const LINKS = [
   { label: "Work", href: "/#work" },
@@ -33,9 +34,7 @@ export default function Nav() {
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="grid h-7 w-7 place-items-center rounded-full border border-[var(--line-2)] font-mono text-[0.62rem] font-medium tracking-tight text-fg">
-            DS
-          </span>
+          <BrandMark />
           <span className="hidden text-sm font-medium tracking-tight text-fg sm:block">
             Devansh Sangule
           </span>
